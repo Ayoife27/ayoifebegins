@@ -1,0 +1,282 @@
+document.addEventListener("DOMContentLoaded", () => {
+  /* =========================================================
+     1. ENVELOPE OPENING & BACKGROUND MUSIC
+  ========================================================== */
+  const envelopeOverlay = document.getElementById("envelope-overlay");
+  const envelope = document.querySelector(".envelope");
+  const waxSeal = document.getElementById("wax-seal");
+  const skipBtn = document.getElementById("skip-btn");
+  const bgMusic = document.getElementById("bg-music");
+  const audioToggle = document.getElementById("audio-toggle");
+  const iconSoundOn = document.getElementById("icon-sound-on");
+  const iconSoundOff = document.getElementById("icon-sound-off");
+
+  let isPlaying = false;
+
+  function playMusic() {
+    bgMusic
+      .play()
+      .then(() => {
+        isPlaying = true;
+        iconSoundOn.classList.remove("hidden");
+        iconSoundOff.classList.add("hidden");
+      })
+      .catch(() => {
+        isPlaying = false;
+      });
+  }
+
+  audioToggle.addEventListener("click", () => {
+    if (isPlaying) {
+      bgMusic.pause();
+      isPlaying = false;
+      iconSoundOn.classList.add("hidden");
+      iconSoundOff.classList.remove("hidden");
+    } else {
+      playMusic();
+    }
+  });
+
+  function openInvitation() {
+    playMusic();
+    envelope.classList.add("is-open");
+
+    setTimeout(() => {
+      envelopeOverlay.classList.add("fade-out");
+    }, 1800);
+  }
+
+  waxSeal.addEventListener("click", openInvitation);
+
+  skipBtn.addEventListener("click", () => {
+    playMusic();
+    envelopeOverlay.classList.add("fade-out");
+  });
+
+  /* =========================================================
+     2. HERO PHOTO CAROUSEL
+  ========================================================== */
+  const slides = document.querySelectorAll(".carousel-slide");
+  const dots = document.querySelectorAll(".dot");
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    slides.forEach((s) => s.classList.remove("active"));
+    dots.forEach((d) => d.classList.remove("active"));
+    currentSlide = index;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+  }
+
+  setInterval(() => {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }, 4500);
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.index));
+    });
+  });
+
+  /* =========================================================
+     3. LIVE COUNTDOWN & CALENDAR INTEGRATION
+  ========================================================== */
+  // Wedding Date: 20th March 2027, 10:00 AM WAT (UTC+1)
+  const weddingDate = new Date("2027-03-20T10:00:00+01:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("cd-days").textContent = "00";
+      document.getElementById("cd-hours").textContent = "00";
+      document.getElementById("cd-mins").textContent = "00";
+      document.getElementById("cd-secs").textContent = "00";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+    document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+    document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Google Calendar Link (10:00 AM WAT = 09:00 UTC)
+  const gCalBtn = document.getElementById("google-cal-btn");
+  const eventTitle = encodeURIComponent("Nifemi & Ayomide Wedding (#Ayoifebegins)");
+  const eventDetails = encodeURIComponent("Engagement: 10:00 AM | Reception: 1:00 PM | After Party: 6:00 PM. Colours: White, Burgundy, Baby Pink, Mint Green.");
+  const eventLocation = encodeURIComponent("Amazing Grace Hotel and Events, Ado Ekiti");
+  gCalBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=20270320T090000Z/20270320T220000Z&details=${eventDetails}&location=${eventLocation}`;
+
+  // Apple / Outlook (.ics) Download
+  document.getElementById("ics-cal-btn").addEventListener("click", () => {
+    const icsContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "BEGIN:VEVENT",
+      "DTSTART:20270320T090000Z",
+      "DTEND:20270320T220000Z",
+      "SUMMARY:Nifemi & Ayomide Wedding (#Ayoifebegins)",
+      "DESCRIPTION:Engagement: 10:00 AM | Reception: 1:00 PM | After Party: 6:00 PM.",
+      "LOCATION:Amazing Grace Hotel and Events, Ado Ekiti",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Nifemi-and-Ayomide-Wedding.ics";
+    link.click();
+  });
+
+ /* =========================================================
+     4. RSVP FORM, QR PASS GENERATOR & WHATSAPP INTEGRATION
+  ========================================================== */
+  const rsvpForm = document.getElementById("rsvp-form");
+  const rsvpFeedback = document.getElementById("rsvp-feedback");
+  const qrPassCard = document.getElementById("qr-pass-card");
+  const qrGuestName = document.getElementById("qr-guest-name");
+  const qrGuestMeta = document.getElementById("qr-guest-meta");
+  const qrCodeImg = document.getElementById("qr-code-img");
+  const downloadQrBtn = document.getElementById("download-qr-btn");
+  const newRsvpBtn = document.getElementById("new-rsvp-btn");
+  const plannerWhatsAppNumber = "2348161293232"; // Replace with your WhatsApp number (e.g., 2348012345678)
+
+  let latestPassId = "";
+  let latestGuestName = "";
+
+  rsvpForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("guest-name").value.trim();
+    const phone = document.getElementById("guest-phone").value.trim();
+    const attend = document.getElementById("guest-attend").value;
+    const wishes = document.getElementById("guest-wishes").value.trim();
+
+    if (attend === "Regretfully Declines") {
+      rsvpFeedback.textContent = `Thank you, ${name}. Your response has been recorded and you will be missed!`;
+      rsvpFeedback.classList.remove("hidden");
+      rsvpForm.reset();
+      return;
+    }
+
+    // Generate unique Pass ID (e.g. AYO-4921)
+    const passId = "AYO-" + Math.floor(1000 + Math.random() * 9000);
+    latestPassId = passId;
+    latestGuestName = name;
+
+    // Text embedded inside the QR code for ushers to scan
+    const qrPayload = [
+      "WEDDING ACCESS PASS - #Ayoifebegins",
+      `Pass ID: ${passId}`,
+      `Guest: ${name}`,
+      `Phone: ${phone}`,
+      `Status: ${attend}`,
+      "Venue: Amazing Grace Hotel & Events, Ado Ekiti",
+      "Date: 20 March 2027"
+    ].join("\n");
+
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=2A060F&bgcolor=FFFFFF&data=${encodeURIComponent(qrPayload)}`;
+
+    qrGuestName.textContent = name.toUpperCase();
+    qrGuestMeta.textContent = `PASS ID: ${passId} • ${phone}`;
+    qrCodeImg.src = qrUrl;
+
+    rsvpForm.classList.add("hidden");
+    qrPassCard.classList.remove("hidden");
+  });
+
+  // Download QR Pass Image
+  downloadQrBtn.addEventListener("click", async () => {
+    try {
+      const response = await fetch(qrCodeImg.src);
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${latestGuestName.replace(/\s+/g, "_")}_${latestPassId}_Pass.png`;
+      link.click();
+    } catch {
+      window.open(qrCodeImg.src, "_blank");
+    }
+  });
+
+  // Allow registering another guest
+  newRsvpBtn.addEventListener("click", () => {
+    rsvpForm.reset();
+    rsvpFeedback.classList.add("hidden");
+    qrPassCard.classList.add("hidden");
+    rsvpForm.classList.remove("hidden");
+  });
+
+  document.getElementById("rsvp-whatsapp-btn").addEventListener("click", () => {
+    const name = document.getElementById("guest-name").value || "A Guest";
+    const attend = document.getElementById("guest-attend").value;
+    const wishes = document.getElementById("guest-wishes").value;
+    const msg = encodeURIComponent(
+      `Hello! RSVP for #Ayoifebegins:\nName: ${name}\nStatus: ${attend}\nMessage: ${wishes}`
+    );
+    window.open(`https://wa.me/${plannerWhatsAppNumber}?text=${msg}`, "_blank");
+  });
+
+  /* =========================================================
+     5. ONE-CLICK COPY ACCOUNT NUMBER
+  ========================================================== */
+  const copyBtn = document.getElementById("copy-account-btn");
+  const accountNum = document.getElementById("account-number").textContent.trim();
+
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard.writeText(accountNum).then(() => {
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = "COPIED TO CLIPBOARD!";
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2500);
+    });
+  });
+
+  /* =========================================================
+     6. FAQ ACCORDION
+  ========================================================== */
+  document.querySelectorAll(".faq-question").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      item.classList.toggle("active");
+    });
+  });
+
+  /* =========================================================
+     7. SHARE ON WHATSAPP BUTTON
+  ========================================================== */
+  document.getElementById("share-whatsapp-btn").addEventListener("click", () => {
+    const shareText = encodeURIComponent(
+      `You are cordially invited to the wedding of Nifemi & Ayomide (#Ayoifebegins) on Saturday, 20th March 2027 at Amazing Grace Hotel and Events, Ado Ekiti! Tap here to view your invitation: ${window.location.href}`
+    );
+    window.open(`https://wa.me/?text=${shareText}`, "_blank");
+  });
+
+  /* =========================================================
+     8. SCROLL REVEAL ANIMATIONS
+  ========================================================== */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+});
