@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let isPlaying = false;
 
   function playMusic() {
+    if (!bgMusic) return;
+    bgMusic.muted = false;
     bgMusic
       .play()
       .then(() => {
@@ -23,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .catch(() => {
         isPlaying = false;
+        iconSoundOn.classList.add("hidden");
+        iconSoundOff.classList.remove("hidden");
       });
   }
 
