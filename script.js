@@ -398,3 +398,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setupAutoSwipe("gallery-carousel", 3200);
   setupAutoSwipe("squad-carousel", 3000);
+
+/* =========================================================
+     10. PAUSE MUSIC ON EXIT & START AT TOP ON REFRESH
+     ========================================================= */
+  // 1. Force page to always start at the top (envelope screen) on refresh
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
+  // 2. Automatically pause music when switching tabs, minimizing, or closing
+  function pauseMusicOnLeave() {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
+      isPlaying = false;
+      if (iconSoundOn) iconSoundOn.classList.add("hidden");
+      if (iconSoundOff) iconSoundOff.classList.remove("hidden");
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      pauseMusicOnLeave();
+    }
+  });
+
+  window.addEventListener("pagehide", pauseMusicOnLeave);
