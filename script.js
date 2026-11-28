@@ -160,6 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let latestPassId = "";
   let latestGuestName = "";
 
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvVlMZICyHnSJ8EIuQQci8CymAyih1XiQ1H09c8AVxRb66_1R8jg/exec";
+
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("guest-name").value.trim();
@@ -168,7 +170,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const wishes = document.getElementById("guest-wishes").value.trim();
 
     if (attend === "Regretfully Declines") {
-      rsvpFeedback.textContent = `Thank you, ${name}. Your response has been recorded and you will be missed!`;
+      // Send decline to Google Sheet too so you have a complete record
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({
+          passId: "DECLINED",
+          name: name,
+          phone: phone,
+          attendance: attend,
+          wishes: wishes
+        })
+      });
+
+      rsvpFeedback.textContent = `Thank you, ${name}. Your response has been recorded and your warm wishes mean a lot to us.`;
       rsvpFeedback.classList.remove("hidden");
       rsvpForm.reset();
       return;
@@ -178,6 +193,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const passId = "AYO-" + Math.floor(1000 + Math.random() * 9000);
     latestPassId = passId;
     latestGuestName = name;
+
+    // Send confirmed guest & Pass ID to Google Sheet silently in the background
+    fetch(GOOGLE_SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({
+        passId: passId,
+        name: name,
+        phone: phone,
+        attendance: attend,
+        wishes: wishes
+      })
+    });
 
     // Text embedded inside the QR code for ushers to scan
     const qrPayload = [
@@ -190,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Date: 20 March 2027"
     ].join("\n");
 
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=2A060F&bgcolor=FFFFFF&data=${encodeURIComponent(qrPayload)}`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
 
     qrGuestName.textContent = name.toUpperCase();
     qrGuestMeta.textContent = `PASS ID: ${passId} • ${phone}`;
@@ -199,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
     rsvpForm.classList.add("hidden");
     qrPassCard.classList.remove("hidden");
   });
-
   // Download QR Pass Image
   downloadQrBtn.addEventListener("click", async () => {
     try {
