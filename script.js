@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let latestPassId = "";
   let latestGuestName = "";
 
-  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvVlMZICyHnSJ8EIuQQci8CymAyih1XiQ1H09c8AVxRb66_1R8jg/exec";
+ const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvVlMZICyHnSJ8EIuQQci8CymAyih1XiQ1H09c8AVxRb66_1R8jg/exec";
 
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -170,16 +170,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const wishes = document.getElementById("guest-wishes").value.trim();
 
     if (attend === "Regretfully Declines") {
-      // Send decline to Google Sheet too so you have a complete record
       fetch(GOOGLE_SHEET_URL, {
         method: "POST",
         mode: "no-cors",
         body: JSON.stringify({
-          passId: "DECLINED",
           name: name,
           phone: phone,
           attendance: attend,
-          wishes: wishes
+          guests: 0,
+          wishes: `[DECLINED] ${wishes}`
         })
       });
 
@@ -194,16 +193,16 @@ document.addEventListener("DOMContentLoaded", () => {
     latestPassId = passId;
     latestGuestName = name;
 
-    // Send confirmed guest & Pass ID to Google Sheet silently in the background
+    // Send confirmed guest & Pass ID inside Column F (Message)
     fetch(GOOGLE_SHEET_URL, {
       method: "POST",
       mode: "no-cors",
       body: JSON.stringify({
-        passId: passId,
         name: name,
         phone: phone,
         attendance: attend,
-        wishes: wishes
+        guests: 1,
+        wishes: `[${passId}] ${wishes}`
       })
     });
 
