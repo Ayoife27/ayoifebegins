@@ -310,3 +310,91 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 });
+
+/* =========================================================
+     9. BRIDAL PARTY FILTER TABS & AUTO-SWIPE CAROUSELS
+     ========================================================= */
+  const squadTabs = document.querySelectorAll(".squad-tab");
+  const squadCards = document.querySelectorAll(".squad-card");
+  const squadCarousel = document.getElementById("squad-carousel");
+
+  // Automatically hide cards whose photo file hasn't been uploaded yet
+  document.querySelectorAll(".swipe-card img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const card = img.closest(".swipe-card");
+      if (card) {
+        card.dataset.missing = "true";
+        card.style.display = "none";
+      }
+    });
+  });
+
+  // Filter buttons (All / Groomsmen / Bridesmaids)
+  squadTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      squadTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+
+      const filter = tab.dataset.filter;
+      squadCards.forEach((card) => {
+        if (card.dataset.missing === "true") {
+          card.style.display = "none";
+        } else if (filter === "all" || card.dataset.group === filter) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (squadCarousel) {
+        squadCarousel.scrollTo({ left: 0, behavior: "smooth" });
+      }
+    });
+  });
+
+  // Auto-swipe + clickable hint for both Gallery and Bridal Party carousels
+  function setupAutoSwipe(carouselId, intervalMs) {
+    const track = document.getElementById(carouselId);
+    if (!track) return;
+
+    let isPaused = false;
+
+    function slideNext() {
+      const visibleCards = Array.from(track.querySelectorAll(".swipe-card")).filter(
+        (c) => c.style.display !== "none"
+      );
+      if (visibleCards.length <= 1) return;
+
+      const cardStep = visibleCards[0].offsetWidth + 16; // card width + 16px gap
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (track.scrollLeft + cardStep >= maxScroll - 10) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: cardStep, behavior: "smooth" });
+      }
+    }
+
+    // Auto-swipe every few seconds
+    setInterval(() => {
+      if (!isPaused) slideNext();
+    }, intervalMs);
+
+    // Pause auto-swipe briefly when a guest touches or hovers over a card
+    track.addEventListener("touchstart", () => (isPaused = true), { passive: true });
+    track.addEventListener("touchend", () => {
+      setTimeout(() => (isPaused = false), 3000);
+    });
+    track.addEventListener("mouseenter", () => (isPaused = true));
+    track.addEventListener("mouseleave", () => (isPaused = false));
+
+    // Make the "← Swipe to view more / meet the squad →" text clickable too!
+    const hint = track.parentElement.querySelector(".swipe-hint");
+    if (hint) {
+      hint.style.cursor = "pointer";
+      hint.addEventListener("click", slideNext);
+    }
+  }
+
+  setupAutoSwipe("gallery-carousel", 3200);
+  setupAutoSwipe("squad-carousel", 3000);
