@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
           phone: phone,
           attendance: attend,
           guests: 0,
-          wishes: `[DECLINED] ${wishes}`
+          message: `[DECLINED] ${wishes}`
         })
       });
 
@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         phone: phone,
         attendance: attend,
         guests: 1,
-        wishes: `[${passId}] ${wishes}`
+        message: `[${passId}] ${wishes}`
       })
     });
 
