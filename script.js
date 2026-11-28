@@ -352,12 +352,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Auto-swipe + clickable hint for both Gallery and Bridal Party carousels
+  // Auto-swipe + clickable hint (starts at Card 1 and only ticks when visible on screen)
   function setupAutoSwipe(carouselId, intervalMs) {
     const track = document.getElementById(carouselId);
     if (!track) return;
 
+    // Force horizontal scroll back to the very first picture on load/refresh
+    track.scrollLeft = 0;
+    window.addEventListener("load", () => {
+      track.scrollTo({ left: 0, behavior: "instant" });
+    });
+
     let isPaused = false;
+    let isInView = false;
+
+    // Only auto-swipe when the guest actually scrolls to this section
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isInView = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.35 }
+    );
+    viewObserver.observe(track);
 
     function slideNext() {
       const visibleCards = Array.from(track.querySelectorAll(".swipe-card")).filter(
@@ -375,9 +393,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // Auto-swipe every few seconds
+    // Auto-swipe every few seconds only when visible and not touched
     setInterval(() => {
-      if (!isPaused) slideNext();
+      if (isInView && !isPaused) {
+        slideNext();
+      }
     }, intervalMs);
 
     // Pause auto-swipe briefly when a guest touches or hovers over a card
