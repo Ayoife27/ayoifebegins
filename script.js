@@ -402,26 +402,30 @@ document.addEventListener("DOMContentLoaded", () => {
 /* =========================================================
      10. PAUSE MUSIC ON EXIT & START AT TOP ON REFRESH
      ========================================================= */
-  // 1. Force page to always start at the top (envelope screen) on refresh
   if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
   }
   window.scrollTo(0, 0);
 
-  // 2. Automatically pause music when switching tabs, minimizing, or closing
-  function pauseMusicOnLeave() {
-    if (bgMusic && !bgMusic.paused) {
-      bgMusic.pause();
+  function forceStopMusic() {
+    const audio = document.getElementById("bg-music");
+    if (audio && !audio.paused) {
+      audio.pause();
       isPlaying = false;
-      if (iconSoundOn) iconSoundOn.classList.add("hidden");
-      if (iconSoundOff) iconSoundOff.classList.remove("hidden");
+      const onIcon = document.getElementById("icon-sound-on");
+      const offIcon = document.getElementById("icon-sound-off");
+      if (onIcon) onIcon.classList.add("hidden");
+      if (offIcon) offIcon.classList.remove("hidden");
     }
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      pauseMusicOnLeave();
+    if (document.hidden || document.visibilityState === "hidden") {
+      forceStopMusic();
     }
   });
 
-  window.addEventListener("pagehide", pauseMusicOnLeave);
+  window.addEventListener("pagehide", forceStopMusic);
+  window.addEventListener("blur", forceStopMusic);
+  window.addEventListener("beforeunload", forceStopMusic);
+  document.addEventListener("freeze", forceStopMusic);
