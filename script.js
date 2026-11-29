@@ -40,7 +40,25 @@ document.addEventListener("DOMContentLoaded", () => {
       playMusic();
     }
   });
+// ==================== TWO-SONG PLAYLIST TRANSITION ====================
+  const secondSongFile = "music-2.mp3"; // Make sure this matches your 2nd MP3 filename
+  let hasSwitchedToSecondSong = false;
 
+  if (bgMusic) {
+    bgMusic.loop = false; // Ensure 1st song finishes instead of looping
+
+    bgMusic.addEventListener("ended", () => {
+      if (!hasSwitchedToSecondSong) {
+        hasSwitchedToSecondSong = true;
+        bgMusic.src = secondSongFile;
+        bgMusic.loop = true; // Loop the main song once it starts
+        bgMusic.play().catch(() => {
+          isPlaying = false;
+        });
+      }
+    });
+  }
+  
   function openInvitation() {
     playMusic();
     envelope.classList.add("is-open");
