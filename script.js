@@ -346,6 +346,30 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+// Interleave cards into a 1 Groomsman + 2 Bridesmaids rhythm for the "All" view
+  if (squadCarousel) {
+    const allCards = Array.from(squadCarousel.querySelectorAll(".squad-card"));
+    const groomsmen = allCards.filter((c) => c.dataset.group === "groomsmen");
+    const bridesmaids = allCards.filter((c) => c.dataset.group === "bridesmaids");
+    const mixedOrder = [];
+
+    let gIndex = 0;
+    let bIndex = 0;
+
+    while (gIndex < groomsmen.length || bIndex < bridesmaids.length) {
+      if (gIndex < groomsmen.length) {
+        mixedOrder.push(groomsmen[gIndex++]);
+      }
+      if (bIndex < bridesmaids.length) {
+        mixedOrder.push(bridesmaids[bIndex++]);
+      }
+      if (bIndex < bridesmaids.length) {
+        mixedOrder.push(bridesmaids[bIndex++]);
+      }
+    }
+
+    mixedOrder.forEach((card) => squadCarousel.appendChild(card));
+  }
 
   // Filter buttons (All / Groomsmen / Bridesmaids)
   squadTabs.forEach((tab) => {
