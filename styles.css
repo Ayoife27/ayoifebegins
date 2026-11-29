@@ -1365,3 +1365,209 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+
+/* ==================== IVORY PHASE-2 FORMAL INVITATION ==================== */
+.ivory-invite-section {
+  background-color: #faf7f2;
+  color: #2c241d;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.ivory-outer-frame {
+  max-width: 440px;
+  margin: 0 auto;
+  border: 1.2px solid #c5a358;
+  padding: 5px;
+  background-color: #faf7f2;
+}
+
+.ivory-inner-frame {
+  border: 1px solid #d8be7d;
+  padding: 28px 18px 30px;
+}
+
+.rings-icon {
+  margin-bottom: 10px;
+}
+
+.ivory-hashtag {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #8c6d23;
+  margin: 0 0 4px;
+}
+
+.ivory-tagline {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #3d332a;
+  margin: 0 0 22px;
+}
+
+.ivory-kicker {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  line-height: 1.75;
+  color: #2c241d;
+  margin: 0 0 14px;
+}
+
+.ivory-families-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 22px;
+  max-width: 340px;
+}
+
+.ivory-family {
+  flex: 1;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #3d332a;
+}
+
+.ivory-family strong {
+  font-size: 1.08rem;
+  color: #1f1914;
+}
+
+.ivory-family-amp {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #9c7a2c;
+}
+
+.ivory-italic-line {
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: #3d332a;
+  margin: 4px 0;
+}
+
+.ivory-ceremony-heading {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1f1914;
+  margin: 4px 0;
+}
+
+.ivory-couple-block {
+  margin: 22px 0 24px;
+}
+
+.ivory-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ivory-first-name {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #1f1914;
+}
+
+.ivory-middle-script {
+  font-family: var(--font-script, "Great Vibes", cursive);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: #9c7a2c;
+  margin-top: 2px;
+}
+
+.ivory-amp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.gold-line {
+  width: 56px;
+  height: 1px;
+  background-color: #c5a358;
+}
+
+.gold-script-amp {
+  font-family: var(--font-script, "Great Vibes", cursive);
+  font-size: 1.8rem;
+  color: #9c7a2c;
+}
+
+.ivory-date {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  color: #1f1914;
+  margin: 12px 0 6px;
+}
+
+.ivory-time {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #9c7a2c;
+  margin: 0 0 22px;
+}
+
+.ivory-bottom-rule {
+  height: 1px;
+  background-color: rgba(197, 163, 88, 0.45);
+  margin: 0 12px 20px;
+}
+
+.ivory-colours-title {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: #2c241d;
+  margin: 0 0 16px;
+}
+
+.ivory-colours-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ivory-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 64px;
+}
+
+.ivory-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ivory-swatch-label {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: #2c241d;
+  text-align: center;
+}
