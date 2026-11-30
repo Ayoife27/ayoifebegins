@@ -458,8 +458,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  setupAutoSwipe("gallery-carousel", 1000);
-  setupAutoSwipe("squad-carousel", 1000);
+  setupAutoSwipe("gallery-carousel", 1800);
+  setupAutoSwipe("squad-carousel", 1800);
 
 /* =========================================================
      10. PAUSE MUSIC ON EXIT & START AT TOP ON REFRESH
