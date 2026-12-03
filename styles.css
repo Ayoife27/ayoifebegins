@@ -1657,3 +1657,119 @@ body {
   color: #ffffff;
   white-space: nowrap;
 }
+
+
+/* ==================== LIVE DAY-OF PHOTO DROP ==================== */
+.photo-drop-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  background: rgba(25, 5, 11, 0.45);
+}
+
+.photo-drop-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.photo-drop-kicker {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: #e6c670;
+  margin: 0 0 6px;
+}
+
+.photo-drop-title {
+  font-family: var(--font-script, "Great Vibes", cursive);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.photo-drop-desc {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 14px auto 22px;
+  max-width: 350px;
+}
+
+.photo-drop-qr-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #faf7f2;
+  border: 1.5px solid #c5a358;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.photo-drop-qr-box img {
+  width: 140px;
+  height: 140px;
+  display: block;
+}
+
+.photo-drop-qr-hint {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #4a0717;
+}
+
+.photo-drop-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.btn-gold-solid {
+  display: block;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c670, #c5a358);
+  color: #2b0912;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.btn-gold-solid:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold-outline {
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: #e6c670;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+}
