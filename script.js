@@ -491,3 +491,23 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("blur", forceStopMusic);
   window.addEventListener("beforeunload", forceStopMusic);
   document.addEventListener("freeze", forceStopMusic);
+
+
+/* =========================================================
+     11. COPY GUEST ALBUM LINK
+     ========================================================= */
+  const copyAlbumBtn = document.getElementById("copy-album-link");
+  const photoDropBtn = document.getElementById("photo-drop-btn");
+
+  if (copyAlbumBtn && photoDropBtn) {
+    copyAlbumBtn.addEventListener("click", () => {
+      const albumUrl = photoDropBtn.href;
+      navigator.clipboard.writeText(albumUrl).then(() => {
+        const originalText = copyAlbumBtn.textContent;
+        copyAlbumBtn.textContent = "ALBUM LINK COPIED!";
+        setTimeout(() => {
+          copyAlbumBtn.textContent = originalText;
+        }, 2500);
+      });
+    });
+  }
