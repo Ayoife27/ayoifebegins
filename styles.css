@@ -1571,3 +1571,89 @@ body {
   color: #2c241d;
   text-align: center;
 }
+
+/* ==================== SCROLL UP FOR DETAILS PILL ==================== */
+.scroll-details-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* Two upward chevrons above the pill */
+.scroll-chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.scroll-chevrons span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #d4af37;
+  border-left: 2px solid #d4af37;
+  transform: rotate(45deg);
+  animation: chevronPulse 1.6s infinite ease-in-out;
+}
+
+.scroll-chevrons span:nth-child(2) {
+  animation-delay: 0.2s;
+  margin-top: -5px;
+}
+
+@keyframes chevronPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: rotate(45deg) translate(2px, 2px);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+}
+
+/* Dark translucent rounded pill */
+.scroll-details-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(24, 18, 20, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.scroll-details-wrap:hover .scroll-details-pill,
+.scroll-details-wrap:active .scroll-details-pill {
+  transform: translateY(-2px);
+  border-color: #d4af37;
+}
+
+/* Burgundy/crimson indicator dot */
+.scroll-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #c81d38;
+  box-shadow: 0 0 8px rgba(200, 29, 56, 0.85);
+  flex-shrink: 0;
+}
+
+.scroll-pill-text {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  white-space: nowrap;
+}
