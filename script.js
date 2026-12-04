@@ -464,10 +464,28 @@ document.addEventListener("DOMContentLoaded", () => {
 /* =========================================================
      10. PAUSE MUSIC ON EXIT & START AT TOP ON REFRESH
      ========================================================= */
-  if ("scrollRestoration" in history) {
+ if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
   }
-  window.scrollTo(0, 0);
+
+  function resetToTop() {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    if (document.activeElement && document.activeElement !== document.body) {
+      document.activeElement.blur();
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+
+  resetToTop();
+  window.addEventListener("load", () => {
+    resetToTop();
+    setTimeout(resetToTop, 50);
+  });
+  window.addEventListener("pageshow", resetToTop);
 
   function forceStopMusic() {
     const audio = document.getElementById("bg-music");
