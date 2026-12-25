@@ -172,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const newRsvpBtn = document.getElementById("new-rsvp-btn");
   const plannerWhatsappNumber = "2348161293232";
 
-  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvV1MZICyHnSJ8EIuQQci8CymAyih1x1QiQH09c8AVxRb66_1R8jg/exec";
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvVlMZICyHnSJ8EIuQQci8CymAyih1XiQ1H09c8AVxRb66_1R8jg/exec";
 
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
