@@ -706,8 +706,8 @@
         </div>
 
         <div class="form-group">
-          <label for="guest-phone">PHONE NUMBER</label>
-          <input type="tel" id="guest-phone" name="phone" placeholder="+234 800 000 0000" required />
+          <label for="guest-email">EMAIL ADDRESS</label>
+          <input type="email" id="guest-email" name="email" placeholder="e.g., guest@example.com" required />
         </div>
 
         <div class="form-group">
@@ -730,25 +730,17 @@
         <p id="rsvp-feedback" class="rsvp-feedback hidden"></p>
       </form>
 
-      <!-- DIGITAL QR ACCESS PASS (Appears after submitting RSVP) -->
-      <div id="qr-pass-card" class="qr-pass-card hidden">
-        <p class="qr-pass-tag">#AYOIFEBEGINS &bull; OFFICIAL ENTRY PASS</p>
-        <h3 class="qr-guest-name" id="qr-guest-name">Guest Name</h3>
-        <p class="qr-guest-meta" id="qr-guest-meta">Pass ID: AYO-0000 &bull; Joyfully Accepts</p>
-
-        <div class="qr-frame">
-          <img id="qr-code-img" src="" alt="Guest Entry QR Code" />
-        </div>
-
-        <p class="qr-instruction">
-          Please screenshot or download this QR pass and present it to the ushers at <strong>Amazing Grace Hotel &amp; Events</strong> for entry verification.
-        </p>
-
-        <div class="rsvp-btn-row">
-          <button type="button" id="download-qr-btn" class="btn-gold">DOWNLOAD QR PASS</button>
-          <button type="button" id="new-rsvp-btn" class="btn-outline-gold">REGISTER ANOTHER GUEST</button>
-        </div>
+     <!-- RSVP CONFIRMATION (Pending Approval) -->
+    <div id="rsvp-pending-card" class="qr-pass-card hidden">
+      <p class="qr-pass-tag">#AYOIFEBEGINS &bull; RSVP RECEIVED</p>
+      <h3 class="qr-guest-name" id="pending-guest-name">Thank You!</h3>
+      <p class="qr-instruction">
+        Your registration has been received and is currently under review. Once approved, your official <strong>QR Access Pass</strong> will be sent straight to your email address.
+      </p>
+      <div class="rsvp-btn-row">
+        <button type="button" id="new-rsvp-btn" class="btn-outline-gold">REGISTER ANOTHER GUEST</button>
       </div>
+    </div>
     </section>
 
 
