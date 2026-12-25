@@ -243,13 +243,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     window.open(`https://wa.me/${plannerWhatsappNumber}?text=${msg}`, "_blank");
   });
-```[cite: 15, 16, 17, 18, 19]
 
-### Quick Double-Check
-* Notice **`note: wishes`** and **`passId: passId`** match the Google Apps Script we wrote earlier (`data.note`, `data.passId`, `data.email`).
-* Double-check your `GOOGLE_SHEET_URL` string on line 181 right after pasting to make sure no letter got mistyped from the photo (looks like `...AKfycbz-9-2uYwyCy6DoVhmvV1MZICyHnSJ8EIuQQci8CymAyih1x1QiQH09c8AVxRb66_1R8jg/exec`). Keeping your original line 181 untouched avoids any typo![cite: 15]
 
-Once you commit **`script.js`** to GitHub, do a quick test RSVP on your phone with your own email address, check that it lands in your Google Sheet as **`Pending`**, and flip it to **`Approved`** to watch your QR Access Pass arrive in your inbox.
   /* =========================================================
      5. ONE-CLICK COPY ACCOUNT NUMBER
   ========================================================== */
