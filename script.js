@@ -162,28 +162,22 @@ document.addEventListener("DOMContentLoaded", () => {
     link.click();
   });
 
- /* =========================================================
-     4. RSVP FORM, QR PASS GENERATOR & WHATSAPP INTEGRATION
-  ========================================================== */
+/* =========================================================
+     4. RSVP FORM, EMAIL APPROVAL & WHATSAPP INTEGRATION
+     ========================================================= */
   const rsvpForm = document.getElementById("rsvp-form");
   const rsvpFeedback = document.getElementById("rsvp-feedback");
-  const qrPassCard = document.getElementById("qr-pass-card");
-  const qrGuestName = document.getElementById("qr-guest-name");
-  const qrGuestMeta = document.getElementById("qr-guest-meta");
-  const qrCodeImg = document.getElementById("qr-code-img");
-  const downloadQrBtn = document.getElementById("download-qr-btn");
+  const rsvpPendingCard = document.getElementById("rsvp-pending-card");
+  const pendingGuestName = document.getElementById("pending-guest-name");
   const newRsvpBtn = document.getElementById("new-rsvp-btn");
-  const plannerWhatsAppNumber = "2348161293232"; // Replace with your WhatsApp number (e.g., 2348012345678)
+  const plannerWhatsappNumber = "2348161293232";
 
-  let latestPassId = "";
-  let latestGuestName = "";
-
- const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvVlMZICyHnSJ8EIuQQci8CymAyih1XiQ1H09c8AVxRb66_1R8jg/exec";
+  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-9-2uYwyCy6DoVhmvV1MZICyHnSJ8EIuQQci8CymAyih1x1QiQH09c8AVxRb66_1R8jg/exec";
 
   rsvpForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("guest-name").value.trim();
-    const phone = document.getElementById("guest-phone").value.trim();
+    const email = document.getElementById("guest-email").value.trim();
     const attend = document.getElementById("guest-attend").value;
     const wishes = document.getElementById("guest-wishes").value.trim();
 
@@ -193,10 +187,11 @@ document.addEventListener("DOMContentLoaded", () => {
         mode: "no-cors",
         body: JSON.stringify({
           name: name,
-          phone: phone,
+          email: email,
           attendance: attend,
           guests: 0,
-          message: `[DECLINED] ${wishes}`
+          note: `[DECLINED] ${wishes}`,
+          status: "Declined"
         })
       });
 
@@ -208,61 +203,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Generate unique Pass ID (e.g. AYO-4921)
     const passId = "AYO-" + Math.floor(1000 + Math.random() * 9000);
-    latestPassId = passId;
-    latestGuestName = name;
 
-    // Send confirmed guest & Pass ID inside Column F (Message)
+    // Send guest RSVP to Google Sheet as "Pending"
     fetch(GOOGLE_SHEET_URL, {
       method: "POST",
       mode: "no-cors",
       body: JSON.stringify({
         name: name,
-        phone: phone,
+        email: email,
         attendance: attend,
         guests: 1,
-        message: `[${passId}] ${wishes}`
+        note: wishes,
+        passId: passId,
+        status: "Pending"
       })
     });
 
-    // Text embedded inside the QR code for ushers to scan
-    const qrPayload = [
-      "WEDDING ACCESS PASS - #Ayoifebegins",
-      `Pass ID: ${passId}`,
-      `Guest: ${name}`,
-      `Phone: ${phone}`,
-      `Status: ${attend}`,
-      "Venue: Amazing Grace Hotel & Events, Ado Ekiti",
-      "Date: 20 March 2027"
-    ].join("\n");
-
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
-
-    qrGuestName.textContent = name.toUpperCase();
-    qrGuestMeta.textContent = `PASS ID: ${passId} • ${phone}`;
-    qrCodeImg.src = qrUrl;
-
+    // Show Pending Approval confirmation (no instant QR pass)
+    pendingGuestName.textContent = name.toUpperCase();
     rsvpForm.classList.add("hidden");
-    qrPassCard.classList.remove("hidden");
-  });
-  // Download QR Pass Image
-  downloadQrBtn.addEventListener("click", async () => {
-    try {
-      const response = await fetch(qrCodeImg.src);
-      const blob = await response.blob();
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `${latestGuestName.replace(/\s+/g, "_")}_${latestPassId}_Pass.png`;
-      link.click();
-    } catch {
-      window.open(qrCodeImg.src, "_blank");
-    }
+    rsvpFeedback.classList.add("hidden");
+    rsvpPendingCard.classList.remove("hidden");
   });
 
   // Allow registering another guest
   newRsvpBtn.addEventListener("click", () => {
     rsvpForm.reset();
     rsvpFeedback.classList.add("hidden");
-    qrPassCard.classList.add("hidden");
+    rsvpPendingCard.classList.add("hidden");
     rsvpForm.classList.remove("hidden");
   });
 
@@ -273,9 +241,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const msg = encodeURIComponent(
       `Hello! RSVP for #Ayoifebegins:\nName: ${name}\nStatus: ${attend}\nMessage: ${wishes}`
     );
-    window.open(`https://wa.me/${plannerWhatsAppNumber}?text=${msg}`, "_blank");
+    window.open(`https://wa.me/${plannerWhatsappNumber}?text=${msg}`, "_blank");
   });
+```[cite: 15, 16, 17, 18, 19]
 
+### Quick Double-Check
+* Notice **`note: wishes`** and **`passId: passId`** match the Google Apps Script we wrote earlier (`data.note`, `data.passId`, `data.email`).
+* Double-check your `GOOGLE_SHEET_URL` string on line 181 right after pasting to make sure no letter got mistyped from the photo (looks like `...AKfycbz-9-2uYwyCy6DoVhmvV1MZICyHnSJ8EIuQQci8CymAyih1x1QiQH09c8AVxRb66_1R8jg/exec`). Keeping your original line 181 untouched avoids any typo![cite: 15]
+
+Once you commit **`script.js`** to GitHub, do a quick test RSVP on your phone with your own email address, check that it lands in your Google Sheet as **`Pending`**, and flip it to **`Approved`** to watch your QR Access Pass arrive in your inbox.
   /* =========================================================
      5. ONE-CLICK COPY ACCOUNT NUMBER
   ========================================================== */
